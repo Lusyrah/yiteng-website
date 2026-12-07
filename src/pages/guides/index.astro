@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+
+const guides = [
+  {
+    href: "/guides/factory-distribution-box/",
+    category: "强电选型",
+    title: "小型工厂配电箱常用元器件清单（含品牌与报价资料建议）",
+    summary:
+      "按进线、分路、漏电、浪涌、控制、计量、母线和电缆拆分，整理小型工厂配电箱的采购清单框架，并说明良信、常熟开关等国产主流品牌如何进入选型比较。",
+    points: ["8类常用元器件", "关键参数表", "品牌未定时的询价方法"],
+  },
+  {
+    href: "/guides/office-weak-current/",
+    category: "弱电选型",
+    title: "办公楼弱电配套：综合布线 + 监控 + 门禁 + 网络品牌搭配参考",
+    summary:
+      "围绕办公楼常见弱电系统，给出综合布线、视频监控、门禁、交换机、机柜与辅材的设备范围，并整理一舟、普天天纪、海康、大华、华为、H3C 等品牌组合参考。",
+    points: ["按系统拆清单", "两组品牌组合", "点位与平台确认要点"],
+  },
+];
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "工程选型与配单指南",
+  description:
+    "面向小型工厂强电配电与办公楼弱电配套的选型、品牌搭配和采购清单指南。",
+  url: `${SITE.url}/guides/`,
+  hasPart: guides.map((guide) => ({
+    "@type": "Article",
+    name: guide.title,
+    description: guide.summary,
+    url: new URL(guide.href, SITE.url).href,
+  })),
+};
+---
+
+<BaseLayout
+  titleOverride="工程选型与配单指南_强电/弱电品牌搭配与设备清单-弈藤实业"
+  description="弈藤工程选型指南：小型工厂配电箱元器件清单与品牌建议、办公楼综合布线与监控门禁网络品牌搭配参考，帮助项目在品牌未定时整理设备清单、参数与报价资料。"
+  path="/guides/"
+  structuredData={[collectionSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Selection Guides</p>
+      <h1>工程选型与配单指南</h1>
+      <p>
+        不是先问“买哪个品牌”，而是先把场景、系统、参数和清单弄清楚。
+        以下内容面向设计预算、项目采购、装修机电和工厂运维人员，
+        可用于梳理需求，也可作为向供应商询价前的检查表。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {guides.map((guide) => (
+          <a class="card article-card" href={guide.href}>
+            <p class="product-series">{guide.category}</p>
+            <h2>{guide.title}</h2>
+            <p>{guide.summary}</p>
+            <ul class="tag-list">
+              {guide.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <span class="card-more">阅读指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <h2>这些指南适合谁</h2>
+          <ul class="check-list">
+            <li>正在做项目预算、品牌初选或设备清单的采购人员</li>
+            <li>需要为工厂、办公楼或商业空间配套强弱电的总包与安装公司</li>
+            <li>知道系统需求，但不确定具体品牌、系列和型号的项目负责人</li>
+            <li>希望用一份更清晰的清单与供应商比价、核价的采购团队</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>使用边界</h2>
+          <p>
+            指南用于采购梳理与品牌参考，不替代正式电气设计、负荷计算、短路校验、
+            消防审查或施工单位的技术责任。涉及人身与财产安全的电气系统，
+            应由具备相应资质的设计、施工与验收单位确认。
+          </p>
+          <div class="actions" style="margin-top:1.2rem">
+            <a class="btn btn--outline" href="/solutions/">查看工程配套方案</a>
+            <a class="btn btn--outline" href="/faq/">常见问题</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

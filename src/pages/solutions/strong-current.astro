@@ -1,0 +1,242 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+import { BRAND_SCOPE, STRONG_SYSTEMS } from "../../data/engineering";
+
+const quoteChecklist = [
+  "项目类型与所在城市：工厂、办公楼、商铺、盘厂或机电安装项目",
+  "配电系统图 / 单线图：有图纸可直接核量，没有图纸可先提供负荷与回路需求",
+  "进线容量与电压等级：如 400V、额定电流、变压器容量或总开关规格",
+  "回路清单：各回路用途、负载功率、数量、单相/三相与是否需要漏电保护",
+  "关键参数：分断能力、极数、脱扣曲线、安装方式、是否需要通讯或计量",
+  "品牌与预算：已指定品牌直接报型号；品牌未定时可给出参数与预算范围，由弈藤提供多品牌方案",
+  "电缆信息：截面积、芯数、阻燃/耐火要求、敷设方式与预计长度",
+  "交付要求：项目节点、分批到货、开票、质保资料与售后配合",
+];
+
+const faqItems = [
+  {
+    q: "工厂配电箱断路器怎么选型？",
+    a: "先确定进线容量、电压、回路数量和负载类型，再选总开关、分路断路器、漏电保护、浪涌保护与辅材。关键参数包括额定电流、分断能力、极数、脱扣曲线和安装方式。小型工厂配电属于专业电气设计范围，最终应由持证电气人员或设计单位确认，弈藤可协助按清单核对型号、品牌与报价。",
+  },
+  {
+    q: "你们只做良信吗？客户指定其他强电品牌能做吗？",
+    a: "不是。良信一级代理是弈藤的正式授权资质，良信全系列常备供应；同时支持按客户指定品牌、型号或图纸配单。常熟开关等国产主流品牌可配套供货，施耐德、正泰等品牌可按项目清单协助询价。客户指定哪个品牌就按哪个品牌核对；品牌未定时提供多品牌方案供选择。具体型号、货源、价格和交期以询价确认。",
+  },
+  {
+    q: "没有品牌和型号，只提供图纸或设备清单可以报价吗？",
+    a: "可以先把图纸、设备清单或负荷需求发来。弈藤会先梳理需要确认的参数和缺项，再给出品牌建议与待确认问题；待型号和数量明确后形成正式报价。",
+  },
+  {
+    q: "配电箱和柜内元器件可以按成套清单配齐吗？",
+    a: "可以按项目清单整理框架断路器、塑壳断路器、微型断路器、漏电保护、双电源、隔离开关、接触器、继电器、仪表、端子与辅材等。是否成套供货、由谁完成柜体集成与检测，需要根据项目分工单独确认。",
+  },
+  {
+    q: "电缆采购需要提供哪些信息？",
+    a: "建议提供导体材质、芯数、截面积、额定电压、阻燃或耐火要求、敷设方式、长度和交货批次。仅提供“几平方电缆”通常不足以准确报价，还需要确认规格型号与执行标准。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "强电工程配套与低压电气供货",
+  description:
+    "具备良信一级代理资质，面向工厂、办公楼、商铺与工程项目，提供配电箱元器件、断路器、电缆和电气辅材的选型、配单、报价与供货，并支持指定品牌、型号或图纸配单。",
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: [
+    { "@type": "City", name: "上海" },
+    { "@type": "Country", name: "中国" },
+  ],
+  serviceType: ["强电工程配套", "低压电气选型", "断路器供货", "电线电缆配套"],
+  audience: {
+    "@type": "BusinessAudience",
+    name: "工程项目总包、机电安装公司、工厂、盘厂与成套厂",
+  },
+};
+---
+
+<BaseLayout
+  titleOverride="强电工程配套_良信断路器/配电箱/电缆_上海选型配单-弈藤实业"
+  description="上海弈藤提供强电工程配套：以良信一级代理与NDB/NDM/NDW断路器为核心，覆盖配电箱元器件、电缆及电气辅材；客户指定常熟开关、施耐德、正泰等品牌时可按图纸、型号或BOM配单。"
+  path="/solutions/strong-current/"
+  structuredData={[serviceSchema, faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Strong Current Solution</p>
+      <h1>强电工程配套：良信一级代理，多品牌按项目配单</h1>
+      <p>
+        面向工厂、办公楼、商铺、盘厂和机电安装项目，可供应良信断路器、配电元器件及智能终端产品，
+        按图纸、负荷与回路需求梳理配电箱元器件、电缆和辅材。
+        客户指定品牌或型号时按指定要求配；品牌未定时提供多品牌方案，各品牌均可按项目要求配单。
+      </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>发清单 / 图纸询价</a>
+        <a class="btn btn--outline" href="/solutions/custom-procurement/">查看按图定制配单</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">System Scope</p>
+        <h2 class="section-title">强电配套覆盖哪些系统与设备</h2>
+        <p class="section-intro">
+          以下按常见低压配电结构拆分，既方便检查漏项，也方便把图纸或设备清单转成可询价条目。
+        </p>
+      </div>
+      <div class="grid-2">
+        {STRONG_SYSTEMS.map((system) => (
+          <article class="card">
+            <h3>{system.name}</h3>
+            <p><strong>常见设备：</strong>{system.items}</p>
+            <p><strong>选型关注：</strong>{system.focus}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Brand Strategy</p>
+        <h2 class="section-title">品牌怎么定：以项目要求和预算为准</h2>
+        <p class="section-intro">
+          良信一级代理是弈藤的正式授权资质；客户指定品牌、型号或品牌库时，按指定要求比较系列、参数、交期与总成本。
+          品牌未定时提供多品牌方案，各品牌均可按项目要求配单。
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">定</span>
+          <h3>已有指定品牌</h3>
+          <p>提供型号、数量、图纸和交期，按指定品牌核对系列、附件与替代型号后报价。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">信</span>
+          <h3>良信一级代理资质</h3>
+          <p>良信为弈藤正式授权代理品牌；可供应 NDB、NDM、NDW 等系列，按参数、图纸与预算提供选型方案。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">比</span>
+          <h3>指定品牌配单</h3>
+          <p>常熟开关、施耐德、正泰等品牌可按项目清单协助询价；在满足参数和认证要求的前提下比较货期与总成本。</p>
+        </article>
+      </div>
+      <div class="table-wrap" style="margin-top:1.6rem">
+        <table class="spec-table">
+          <thead>
+            <tr><th>方向</th><th>可询价品牌范围</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            {BRAND_SCOPE.filter((scope) => ["强电配电"].includes(scope.direction)).map((scope) => (
+              <tr>
+                <td><strong>{scope.direction}</strong></td>
+                <td>{scope.brands.join(" / ")}</td>
+                <td>{scope.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Selection Points</p>
+        <h2 class="section-title">小型工厂配电箱，先确认这 8 类参数</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr><th>部件</th><th>典型位置</th><th>关键确认项</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>进线总开关</strong></td><td>总进线</td><td>额定电流、分断能力、极数、固定式/抽屉式、是否带计量或通讯</td></tr>
+            <tr><td><strong>分路断路器</strong></td><td>各用电回路</td><td>负载类型、额定电流、脱扣曲线、单相/三相、分断能力</td></tr>
+            <tr><td><strong>漏电保护</strong></td><td>插座、潮湿场所等</td><td>动作电流、动作时间、极数、是否与上级保护配合</td></tr>
+            <tr><td><strong>浪涌保护</strong></td><td>进线或重要回路</td><td>保护等级、最大放电电流、后备保护与接地条件</td></tr>
+            <tr><td><strong>控制与保护</strong></td><td>电机、泵、风机等</td><td>接触器、热继电器、电动机保护、启动方式与控制电压</td></tr>
+            <tr><td><strong>计量与监测</strong></td><td>总进线或分区</td><td>电压电流、电能计量、通讯协议、安装空间</td></tr>
+            <tr><td><strong>母线与端子</strong></td><td>柜内连接</td><td>载流量、铜排规格、绝缘支撑、端子数量与接线方式</td></tr>
+            <tr><td><strong>电缆与辅材</strong></td><td>进出线与柜内</td><td>截面积、芯数、阻燃/耐火、桥架线槽、标识与接地</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="placeholder-note">
+        本表用于采购前梳理，不替代负荷计算、短路校验和正式电气设计。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Quote Checklist</p>
+          <h2>发这些资料，报价会更快</h2>
+          <ul class="check-list">
+            {quoteChecklist.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Delivery</p>
+          <h2>交付与项目配合</h2>
+          <p>
+            弈藤可配合确认现货、备货和订货周期，按项目节点组织配送，
+            并提供开票、到货核对、补货与售后协同。上海本地项目沟通更方便，
+            外地项目可按物流与交付要求安排。
+          </p>
+          <p class="placeholder-note" style="margin-bottom:0">
+            具体交期、质保和资料以品牌、系列、数量与采购批次确认结果为准。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">强电选型与采购问题</h2>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item" open={item.q === faqItems[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>要良信方案，还是按指定品牌配单？</h2>
+        <p>把型号、图纸、BOM或项目品牌库发来；指定品牌按指定要求配单，品牌未定时提供多品牌方案，各品牌均可按项目要求配单。</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
+          <a class="btn btn--outline" href="/contact/">微信发清单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

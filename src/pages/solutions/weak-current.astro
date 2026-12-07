@@ -1,0 +1,247 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+import { BRAND_SCOPE, WEAK_SYSTEMS } from "../../data/engineering";
+
+const weakBrands = BRAND_SCOPE.filter((scope) =>
+  ["综合布线", "视频监控 / 门禁", "网络交换"].includes(scope.direction),
+);
+
+const combinationExamples = [
+  {
+    name: "组合 A：常见国产项目型",
+    wiring: "一舟",
+    security: "海康威视",
+    network: "H3C",
+    fit: "综合布线、视频监控、门禁与网络设备分别按系统配单，适合品牌未完全锁定、希望兼顾供货与预算的项目。",
+  },
+  {
+    name: "组合 B：按既有平台延续",
+    wiring: "普天天纪",
+    security: "大华股份",
+    network: "华为",
+    fit: "适合已有平台要求、运维习惯或甲方品牌库的项目；具体系列仍需按点位、带宽、存储与安装环境确认。",
+  },
+];
+
+const weakFaqs = [
+  {
+    q: "弱电只做良信吗？客户指定海康、大华、一舟等品牌能做吗？",
+    a: "弱电不局限于良信。良信一级代理是弈藤的正式授权资质，主要对应低压电气；弱电可按客户指定品牌和型号协助配单，例如海康威视、大华股份监控，一舟、普天天纪综合布线，以及华为、H3C网络设备。具体品牌、系列、货源和交期以项目询价确认为准。",
+  },
+  {
+    q: "弱电工程你们供哪些品类？",
+    a: "可围绕综合布线、视频监控、门禁考勤、网络交换机、无线AP、机柜、弱电箱、桥架线管和施工辅材整理清单。具体品类与品牌以项目询价确认为准，弈藤可协助把多个系统的设备清单合并配单。",
+  },
+  {
+    q: "弱电工程综合布线用什么品牌？",
+    a: "常见国产综合布线品牌包括一舟、普天天纪等，但选择时应先确认铜缆/光纤等级、链路长度、点位数量、测试要求和项目品牌库。弈藤可作为选型与询价参考，不强制绑定单一品牌。",
+  },
+  {
+    q: "监控、门禁、交换机可以一站式采购吗？",
+    a: "可以按项目清单合并整理。常见监控品牌有海康威视、大华股份，网络设备有华为、H3C 等。是否全部由同一品牌或同一供应商供货，要看平台兼容、预算、货期与售后责任划分。",
+  },
+  {
+    q: "只有点位表或办公室平面图，没有设备清单怎么办？",
+    a: "可先提供平面图、点位数量、楼层信息、现有网络与门禁平台、存储天数和预算范围。弈藤可协助拆分系统与设备类别，再与弱电施工方或设计人员确认具体型号。",
+  },
+  {
+    q: "弱电品牌是你们代理的吗？",
+    a: "良信一级代理是弈藤的正式授权资质，主要对应低压电气。综合布线、监控、门禁和网络品牌属于项目指定配单与询价范围，不能表述为弈藤已获得所有品牌授权；客户指定品牌按指定要求配，品牌未定时按平台、预算与交期提供多品牌方案。具体货源、正品与交期以询价确认。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: weakFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "弱电工程设备配套与配单供应",
+  description:
+    "面向办公楼、园区、厂房与商业空间，按客户指定品牌或项目需求提供综合布线、视频监控、门禁、交换机、机柜与弱电辅材的选型、配单、报价与供货。",
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: [
+    { "@type": "City", name: "上海" },
+    { "@type": "Country", name: "中国" },
+  ],
+  serviceType: ["弱电工程配套", "综合布线", "视频监控", "门禁系统", "网络交换机"],
+  audience: {
+    "@type": "BusinessAudience",
+    name: "办公楼、园区、厂房、装修公司与弱电工程商",
+  },
+};
+---
+
+<BaseLayout
+  titleOverride="弱电工程设备配套_综合布线/监控/门禁/交换机_上海配单供应-弈藤实业"
+  description="上海弈藤提供弱电工程设备配套：综合布线、视频监控、门禁考勤、交换机、机柜与弱电辅材，按系统或整单配单报价。参考品牌含一舟、普天天纪、海康、大华、华为、H3C，具体货源与交期以询价确认。"
+  path="/solutions/weak-current/"
+  structuredData={[serviceSchema, faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Weak Current Solution</p>
+      <h1>弱电工程设备配套：综合布线、监控、门禁、交换机按系统配齐</h1>
+      <p>
+        办公楼、园区、厂房和商业空间的弱电系统往往品类杂、品牌多、点位散。
+        弈藤以良信一级代理作为强电正式授权能力，同时按客户指定品牌或项目平台要求整理弱电清单，
+        再把可询价项合并成一张采购清单。
+      </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>发点位表 / 清单询价</a>
+        <a class="btn btn--outline" href="/guides/office-weak-current/">查看弱电品牌搭配指南</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">System Scope</p>
+        <h2 class="section-title">弱电配套按系统拆分，避免清单漏项</h2>
+        <p class="section-intro">
+          同一项目里，布线、监控、门禁和网络通常由不同专业人员负责。
+          采购前先把系统边界、点位和接口确认清楚，后续报价与交付会顺畅很多。
+        </p>
+      </div>
+      <div class="grid-2">
+        {WEAK_SYSTEMS.map((system) => (
+          <article class="card">
+            <h3>{system.name}</h3>
+            <p><strong>常见设备：</strong>{system.items}</p>
+            <p><strong>选型关注：</strong>{system.focus}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Brand Reference</p>
+        <h2 class="section-title">弱电品牌参考：按平台、预算与交付要求决定</h2>
+        <p class="section-intro">
+          下面列出的是常见选型方向，不是强制套餐。
+          如果项目已有品牌库、运维平台或总包指定品牌，应按既有要求配单；
+          如果尚未确定，则按平台、预算与交期提供多品牌方案。
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr><th>系统</th><th>参考品牌</th><th>选型说明</th></tr>
+          </thead>
+          <tbody>
+            {weakBrands.map((scope) => (
+              <tr>
+                <td><strong>{scope.direction}</strong></td>
+                <td>{scope.brands.join(" / ")}</td>
+                <td>{scope.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="placeholder-note">
+        除良信外，页面所列弱电品牌为项目选型与询价参考，不代表弈藤持有对应品牌授权或所有型号长期现货。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Combination Examples</p>
+        <h2 class="section-title">办公楼弱电品牌搭配参考</h2>
+        <p class="section-intro">
+          下面是两组常见组合思路，适合用于预算沟通和品牌初选。
+          真正下单前仍需按点位、带宽、存储、门数和现场条件确认具体系列。
+        </p>
+      </div>
+      <div class="grid-2">
+        {combinationExamples.map((example) => (
+          <article class="card">
+            <p class="product-series">{example.name}</p>
+            <h3>布线 {example.wiring} + 监控/门禁 {example.security} + 网络 {example.network}</h3>
+            <p>{example.fit}</p>
+            <ul class="tag-list">
+              <li>综合布线</li><li>视频监控</li><li>门禁</li><li>交换机</li>
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Before Quote</p>
+          <h2>询价前准备这些信息</h2>
+          <ul class="check-list">
+            <li>项目类型、楼层数量、点位表和平面图</li>
+            <li>综合布线等级：网线类别、光纤类型、链路与测试要求</li>
+            <li>监控要求：室内/室外、清晰度、夜视、存储天数与供电方式</li>
+            <li>门禁要求：门数、识别方式、联网、消防联动与断电策略</li>
+            <li>网络要求：端口数量、PoE、光口、上联、VLAN 与无线覆盖</li>
+            <li>品牌库、既有平台、预算范围、交付节点与开票要求</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">System Boundary</p>
+          <h2>采购前先确认“谁负责什么”</h2>
+          <p>
+            弱电项目容易在设备、施工、调试和售后之间出现边界不清。
+            建议明确哪些由弈藤供货，哪些由施工方安装调试，
+            以及平台兼容、质保责任和缺件补货由谁协调。
+          </p>
+          <p>
+            弈藤可承担设备梳理、询价、供货、配送、开票与售后协同；
+            系统设计、施工、调试和验收应由具备相应能力的单位完成。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">弱电配套常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {weakFaqs.map((item) => (
+          <details class="faq-item" open={item.q === weakFaqs[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>有弱电点位、系统清单或指定品牌需求？</h2>
+        <p>发来平面图、点位表、品牌库或现有设备清单，弈藤帮你拆系统、配品牌、核交期。</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
+          <a class="btn btn--outline" href="/solutions/custom-procurement/">按图定制配单</a>
+          <a class="btn btn--outline" href="/contact/">微信咨询</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

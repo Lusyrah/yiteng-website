@@ -4,16 +4,17 @@ import { SITE } from "../config";
 ---
 
 <BaseLayout
-  title="联系我们"
-  description="联系上海弈藤实业有限公司咨询工业综合配套、良信低压电气与常熟开关产品：电话 18918545608，邮箱 yiteng_sales@126.com，地址上海市浦东新区航川路18号 A栋 220。"
+  titleOverride="联系弈藤_良信一级代理产品/指定品牌配单/工程配套-上海弈藤"
+  description="联系上海弈藤实业有限公司咨询良信产品、强弱电工程配套、指定品牌与按图配单、工业MRO采购：电话 18918545608，邮箱 yiteng_sales@126.com。"
   path="/contact/"
 >
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">联系我们</p>
-      <h1>工业配套、低压电气选型与采购，直接联系弈藤</h1>
+      <p class="eyebrow">Contact</p>
+      <h1>良信产品、指定品牌配单与工程配套，直接联系弈藤</h1>
       <p>
-        工程项目商、盘厂/成套厂、电工安装队、工厂和终端企业均可通过电话、微信或邮件联系我们。
+        工程项目总包、装修与机电安装公司、工厂、盘厂/成套厂和采购团队，
+        均可通过电话、微信或邮件联系我们。明确要良信可直接报型号；有指定品牌、图纸或BOM可发清单配单。
       </p>
     </div>
   </section>
@@ -25,12 +26,12 @@ import { SITE } from "../config";
           <div class="contact-item contact-item--highlight">
             <strong>电话</strong>
             <a href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
-            <span>工业配套 / 选型 / 报价 / 售后</span>
+            <span>工程配套 / 选型 / 配单 / 报价 / 售后</span>
           </div>
           <div class="contact-item">
             <strong>微信</strong>
             <span>{SITE.contact.wechatId}</span>
-            <span>添加好友时请备注“工业配套询价”或“良信产品询价”</span>
+            <span>添加时请备注“强弱电配套”“良信产品”或“MRO采购”</span>
           </div>
           <div class="contact-item">
             <strong>邮箱</strong>
@@ -46,19 +47,43 @@ import { SITE } from "../config";
         <div class="card">
           <h2>联系前可以准备这些信息</h2>
           <p>
-            工业用品：提供品名、品牌、规格、数量和交付要求，便于快速核对报价与库存。
+            <strong>强电项目：</strong>提供配电系统图、回路清单、负荷、总开关规格、
+            品牌要求与电缆信息；没有图纸可先说明厂房/办公空间用途和设备情况。
           </p>
           <p>
-            良信低压电气：有型号的可直接报型号与数量；没有型号的，可提供电流、电压、
-            极数、分断能力或项目图纸，弈藤协助选型后再报价。
+            <strong>弱电项目：</strong>提供平面图、点位表、系统范围、既有平台、
+            品牌库、存储天数、门数与网络要求。
           </p>
           <p>
-            项目采购：如有货期、开票或招投标配合要求，可一并说明。
+            <strong>MRO采购：</strong>提供品名、品牌、规格、数量、单位、交付时间和开票要求；
+            有历史采购单可直接发来整理。
           </p>
           <p class="placeholder-note" style="margin-bottom:0">
             电话与微信均可直接询价，工作时间会尽快回复。
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-3">
+        <a class="card" href="/solutions/strong-current/">
+          <h3>强电工程配套</h3>
+          <p>配电箱元器件、断路器、电缆与电气辅材。</p>
+          <span class="card-more">查看方案 →</span>
+        </a>
+        <a class="card" href="/solutions/weak-current/">
+          <h3>弱电工程配套</h3>
+          <p>综合布线、监控、门禁、交换机与机柜辅材。</p>
+          <span class="card-more">查看方案 →</span>
+        </a>
+        <a class="card" href="/solutions/mro/">
+          <h3>MRO与工业耗材</h3>
+          <p>电气、包装、劳保、办公与日常维护物资。</p>
+          <span class="card-more">查看方案 →</span>
+        </a>
       </div>
     </div>
   </section>

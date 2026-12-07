@@ -1,59 +1,76 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../config";
+import { PROJECT_FLOW } from "../data/engineering";
 
 const services = [
   {
-    icon: "集",
-    title: "工业用品集中采购",
-    text: "整合电子电器、电线电缆、包装耗材、办公劳保与 MRO 用品，减少多供应商沟通成本。",
+    icon: "信",
+    title: "良信选型与报价",
+    text: "围绕良信 NDB、NDM、NDW 等系列，按电流、分断、极数、附件和图纸协助核对型号与报价。",
   },
   {
-    icon: "选",
-    title: "低压电气选型支持",
-    text: "根据系统电压、电流、分断能力、安装方式与项目图纸，协助确认良信对应型号。",
+    icon: "指",
+    title: "指定品牌配单",
+    text: "客户有品牌库、指定型号或项目标准时，按指定品牌、型号和要求协助配单与询价。",
   },
   {
-    icon: "价",
-    title: "报价与交期确认",
-    text: "提供清晰报价，确认现货、备货或订货周期，方便企业排期与成本核算。",
+    icon: "配",
+    title: "按图 / BOM 配单",
+    text: "按图纸核量、按BOM清单报价，把强电、弱电、辅材与MRO整理为可分项报价的清单。",
   },
   {
-    icon: "库",
-    title: "库存调度",
-    text: "通过精细化订单处理与库存调度，兼顾常用物资供应和项目紧急需求。",
+    icon: "比",
+    title: "品牌比选",
+    text: "区分项目指定品牌与待定品牌，按同一参数条件比较系列、供货、交期与总成本。",
   },
   {
     icon: "运",
-    title: "全国配送",
-    text: "总部位于上海，面向全国工程项目、工厂、盘厂/成套厂与终端企业组织发货。",
+    title: "报价与配送",
+    text: "确认现货、备货和订货周期，按项目节点组织发货，并配合到货核对与补货。",
   },
   {
     icon: "票",
-    title: "开票与售后协同",
-    text: "支持企业采购开票与对公结算，并协助处理到货核对、参数疑问和售后事项。",
+    title: "开票与售后",
+    text: "支持企业采购开票与对公结算，协助处理参数疑问、缺件和售后事项。",
   },
+];
+
+const fitCases = [
+  "品牌未定，只知道系统、场景或预算",
+  "清单不完整，需要先梳理缺项与关键参数",
+  "同一个项目里强电、弱电和耗材需要合并对接",
+  "上海本地项目，希望有人持续跟单和协调交期",
+  "项目急件、分批交付或需要阶段性补货",
 ];
 ---
 
 <BaseLayout
-  title="工业配套与采购服务"
-  description="上海弈藤为工程项目、工厂与终端企业提供工业用品集中采购、良信低压电气选型、报价、库存调度、全国配送、开票与售后支持。"
+  titleOverride="上海良信一级代理_工程选型/指定品牌配单/配送服务-弈藤实业"
+  description="上海弈藤提供良信一级代理产品选型报价，以及强弱电工程、指定品牌、按图/BOM定制配单、库存调度、配送、开票与售后协同服务。"
   path="/services/"
 >
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">服务支持</p>
-      <h1>工业配套与低压电气一站式服务</h1>
+      <p class="eyebrow">Services</p>
+      <h1>良信一级代理 + 工程选型与定制配单服务</h1>
       <p>
-        从需求汇总、产品选型到库存调度、配送与开票，
-        弈藤通过精细化订单管理帮助企业提升供应链运转效率。
+        良信选型报价是弈藤的正式授权服务能力之一；同时支持客户指定品牌、按图纸核量、按BOM报价、
+        混批小批量与项目分批配送。适合明确要良信、已有品牌清单或需要从场景开始梳理的项目。
       </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>电话沟通项目</a>
+        <a class="btn btn--outline" href="/contact/">微信发清单</a>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="section-title">从需求到交付的六项服务</h2>
+      </div>
       <div class="grid-3">
         {services.map((service) => (
           <article class="card">
@@ -68,36 +85,56 @@ const services = [
 
   <section class="section section--soft">
     <div class="container">
-      <div class="grid-2">
-        <div class="card">
-          <h3>询价需要提供什么？</h3>
-          <p>
-            工业用品可直接提供品名、规格、品牌和数量；良信低压电气可提供型号、
-            电流、电压、极数、分断能力或项目图纸，弈藤协助核对后再报价。
-          </p>
-        </div>
-        <div class="card">
-          <h3>标准采购流程</h3>
-          <p>
-            汇总需求 → 型号确认 → 报价与交期 → 下单付款 → 库存调度与配送 →
-            到货核对 → 开票归档。具体流程可按企业采购制度调整。
-          </p>
-        </div>
+      <div class="section-head">
+        <p class="eyebrow">Project Flow</p>
+        <h2 class="section-title">标准项目流程</h2>
+      </div>
+      <div class="process-grid">
+        {PROJECT_FLOW.map((item) => (
+          <article class="process-step">
+            <span class="process-num">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="card" style="text-align:center">
-        <h2 style="margin-bottom:.8rem">提交工业配套需求</h2>
-        <p style="color:var(--body);margin-bottom:1.4rem">
-          电话或微信发来采购清单、型号或项目需求，弈藤尽快回复。
-        </p>
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Suitable Cases</p>
+          <h2>这些情况适合找弈藤</h2>
+          <ul class="check-list">
+            {fitCases.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Boundary</p>
+          <h2>我们的能力边界</h2>
+          <p>
+            弈藤提供选型协助、配单、报价、供货、配送、开票与售后协同。
+            正式电气设计、负荷计算、短路校验、弱电系统设计、施工安装、调试与验收，
+            应由具备相应资质和责任的单位完成。
+          </p>
+          <p>
+            对于标准品和大批量通用物资，建议同时参考大型工业平台的公开价格与库存，
+            再结合交期、服务、开票和项目配合成本做综合决策。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>提交项目需求</h2>
+        <p>电话或微信发来图纸、设备清单、点位表或现有采购单，弈藤尽快回复待确认项。</p>
         <div class="actions" style="justify-content:center">
-          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>
-            {SITE.contact.phoneDisplay}
-          </a>
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
           <a class="btn btn--outline" href="/contact/">添加微信</a>
         </div>
       </div>

@@ -6,6 +6,7 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  titleOverride?: string;
   description?: string;
   path?: string;
   structuredData?: Array<Record<string, unknown>>;
@@ -13,13 +14,17 @@ interface Props {
 
 const {
   title = SITE.name,
+  titleOverride,
   description = SITE.description,
   path = "/",
   structuredData = [],
 } = Astro.props;
 
-const pageTitle = title === SITE.name ? SITE.name : `${title} | ${SITE.name}`;
+const pageTitle =
+  titleOverride ??
+  (title === SITE.name ? `${SITE.name}｜上海良信一级代理与工程配单` : `${title} | ${SITE.name}`);
 const canonical = new URL(path, SITE.url).href;
+const socialImage = new URL("/images/lazzen/hero-poster.webp", SITE.url).href;
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -36,18 +41,34 @@ const organizationSchema = {
   email: SITE.contact.email,
   telephone: `+86-${SITE.contact.phone}`,
   knowsAbout: [
-    "一站式工业综合配套",
+    "强弱电工程配套",
+    "强电工程配套",
+    "弱电工程配套",
+    "配电箱元器件选型",
+    "断路器选型与报价",
+    "电线电缆配套",
+    "综合布线",
+    "视频监控",
+    "门禁系统",
+    "网络交换机",
+    "工业MRO采购",
+    "工厂耗材集中采购",
     "上海良信电器一级代理",
+    "良信一级代理",
+    "按指定品牌配单",
+    "按图纸配单",
+    "BOM清单报价",
+    "混批小批量采购",
+    "项目分批配送",
     "电子电器",
-    "电线电缆",
     "包装耗材",
     "办公劳保用品",
     "MRO工厂消耗品",
-    "低压断路器供应",
     "微型断路器",
     "电子式塑壳断路器",
     "框架断路器",
-    "断路器选型与报价",
+    "上海本地工程配单",
+    "中小项目一站式采购",
   ],
   areaServed: [
     { "@type": "Country", name: "中国" },
@@ -129,7 +150,9 @@ const schemas = [organizationSchema, webSiteSchema, ...structuredData];
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={socialImage} />
 
     {schemas.map((schema) => (
       <script

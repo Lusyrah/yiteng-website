@@ -1,0 +1,289 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+import {
+  BRAND_SCOPE,
+  CUSTOM_CAPABILITIES,
+  PROJECT_FLOW,
+} from "../../data/engineering";
+
+const procurementModes = [
+  {
+    title: "明确要良信",
+    text: "直接提供型号、参数或图纸，核对良信 NDB、NDM、NDW 等系列与附件，进入选型、报价与供货。",
+    link: "/products/lazzen/",
+    linkText: "进入良信专题页",
+  },
+  {
+    title: "指定其他品牌 / 型号",
+    text: "提供项目品牌库、BOM或指定型号，按品牌、系列、数量与交付要求核对货源和替代方案。",
+    link: "/contact/",
+    linkText: "提交指定品牌清单",
+  },
+  {
+    title: "品牌未定 / 需要多方案",
+    text: "从场景、图纸、预算与交期出发，提供多品牌与型号方案，各品牌均可按项目要求配单，由客户选择。",
+    link: "/solutions/",
+    linkText: "查看工程配套方案",
+  },
+];
+
+const requiredInputs = [
+  "图纸、系统图、点位表或现场需求说明",
+  "BOM / Excel / PDF 采购清单，标注品牌、型号、规格、数量与单位",
+  "项目品牌库或指定品牌要求；品牌未定时可说明预算与参数范围，由弈藤提供多品牌方案",
+  "首批、二批、补货节点，以及项目现场或仓库收货要求",
+  "开票、对公结算、报价单格式、质保资料与售后配合要求",
+];
+
+const faqItems = [
+  {
+    q: "你们只做良信吗？客户指定其他品牌能做吗？",
+    a: "不是。良信一级代理是弈藤的正式授权资质，良信全系列常备供应；同时支持按客户指定品牌、型号或图纸配单。常熟开关等国产主流品牌可配套供货，施耐德、正泰等品牌及弱电类设备可按项目清单协助询价。客户指定哪个品牌就按哪个品牌核对；品牌未定时提供多品牌方案供选择。具体品牌、型号、货源和交期以询价确认。",
+  },
+  {
+    q: "可以按图纸或BOM清单报价吗？",
+    a: "可以。可提供配电系统图、平面图、点位表、设备清单或BOM。弈藤先核对品牌、型号、规格、数量和缺项，再区分现货、备货、订货项，形成可分项报价的清单。",
+  },
+  {
+    q: "可以指定施耐德、正泰、常熟开关等品牌吗？",
+    a: "可以按客户指定品牌和型号协助配单与询价，例如常熟开关 CW/CM 系列、施耐德、正泰等低压电气品牌。良信一级代理是弈藤的正式授权资质，其他品牌属于按项目指定配单范围，应理解为协助询价与供货，不代表弈藤取得对应品牌授权。",
+  },
+  {
+    q: "混批、小批量和项目分批配送可以接吗？",
+    a: "可以先把清单发来评估。弈藤支持把断路器、电缆、弱电设备、辅材和MRO耗材合并整理，并按首批、二批、补货或项目急件拆分交付。具体是否接单取决于品类、数量、现货、起订量、物流和采购成本。",
+  },
+  {
+    q: "客户同时指定良信和其他品牌，可以一起报价吗？",
+    a: "可以按项目清单分品牌、分系统列项报价。建议保持品牌、型号、数量、附件和交付范围清晰，便于后续比价、验收和补货。品牌未定的部分可提供多品牌方案，各品牌均可按项目要求配单。",
+  },
+  {
+    q: "定制配单的费用怎么计算？",
+    a: "选型、清单梳理与配单服务的范围和费用会在报价前沟通确认；如涉及特殊选型、成套方案、复杂图纸核量或额外服务，会单独明确。产品价格、运费、税费和交期以正式报价为准。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "电气配套按图配单与指定品牌定制采购",
+  description:
+    "上海弈藤具备良信一级代理资质，支持按图纸、BOM清单、指定品牌、指定型号和项目批次进行电气配套配单、报价与供货。",
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: [
+    { "@type": "City", name: "上海" },
+    { "@type": "Country", name: "中国" },
+  ],
+  serviceType: [
+    "按图配单",
+    "BOM清单报价",
+    "指定品牌采购",
+    "电气配套定制配单",
+    "混批小批量采购",
+    "项目分批配送",
+  ],
+  audience: {
+    "@type": "BusinessAudience",
+    name: "工程项目总包、机电安装公司、工厂、盘厂、装修公司与采购团队",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: SITE.url },
+    { "@type": "ListItem", position: 2, name: "工程配套", item: `${SITE.url}/solutions/` },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "按图定制配单",
+      item: `${SITE.url}/solutions/custom-procurement/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  titleOverride="电气配套按图配单_指定品牌/型号定制采购_上海弈藤"
+  description="上海弈藤具备良信一级代理资质，支持按图纸、BOM清单、指定品牌、指定型号和项目批次定制配单。客户指定品牌按指定要求配，品牌未定时提供多品牌方案，各品牌均可按项目要求配单。"
+  path="/solutions/custom-procurement/"
+  structuredData={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/solutions/">工程配套</a><span>/</span><span>按图定制配单</span>
+      </nav>
+      <p class="eyebrow">Custom Procurement</p>
+      <h1>电气配套按图配单：指定品牌、BOM清单、分批交付</h1>
+      <p>
+        弈藤具备良信一级代理资质，支持按客户指定品牌、型号、图纸或BOM清单配单。
+        客户指定哪个品牌就按哪个品牌配；品牌未定时提供多品牌方案供选择。
+        强电、弱电、辅材和MRO可合并梳理，再按项目节点分批交付。
+      </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>提交图纸 / BOM 询价</a>
+        <a class="btn btn--outline" href="/products/lazzen/">查看良信一级代理产品</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Three Modes</p>
+        <h2 class="section-title">三种配单方式，都是把需求配清楚</h2>
+        <p class="section-intro">
+          良信一级代理是正式授权资质，但不是限制条件。
+          客户已有品牌、型号或项目标准时，按客户要求执行；品牌未定时提供多品牌方案。
+        </p>
+      </div>
+      <div class="grid-3">
+        {procurementModes.map((mode) => (
+          <article class="card">
+            <h3>{mode.title}</h3>
+            <p>{mode.text}</p>
+            <a class="card-more" href={mode.link}>{mode.linkText} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="section-title">“定制配单”的六项具体能力</h2>
+      </div>
+      <div class="grid-3">
+        {CUSTOM_CAPABILITIES.map((capability) => (
+          <article class="card">
+            <h3>{capability.title}</h3>
+            <p>{capability.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Brand Scope</p>
+        <h2 class="section-title">良信授权范围与指定品牌边界</h2>
+        <p class="section-intro">
+          良信是弈藤明确持有授权的代理品牌；其他品牌属于按项目指定配单与询价范围。
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr><th>品牌方向</th><th>品牌范围</th><th>合作说明</th></tr>
+          </thead>
+          <tbody>
+            {BRAND_SCOPE.map((scope) => (
+              <tr>
+                <td><strong>{scope.direction}</strong></td>
+                <td>{scope.brands.join(" / ")}</td>
+                <td>{scope.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="placeholder-note">
+        除良信明确授权外，其他品牌不表述为弈藤正式授权代理；实际货源、正品、价格与交期以询价确认为准。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2 class="section-title">从图纸或BOM到报价交付</h2>
+      </div>
+      <div class="process-grid">
+        {PROJECT_FLOW.map((item) => (
+          <article class="process-step">
+            <span class="process-num">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Before Quote</p>
+          <h2>提交这些资料即可开始配单</h2>
+          <ul class="check-list">
+            {requiredInputs.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">What We Need</p>
+          <h2>指定其他品牌时，重点核对四件事</h2>
+          <ul class="check-list">
+            <li>品牌、系列、型号和关键参数是否完整</li>
+            <li>是否有可替代型号或项目允许的品牌范围</li>
+            <li>现货、起订量、交期和正品渠道是否可满足</li>
+            <li>安装、调试、质保和售后责任如何划分</li>
+          </ul>
+          <p class="placeholder-note" style="margin-bottom:0">
+            良信一级代理是弈藤的正式授权资质；其他品牌按项目需求协助配单，不等同于品牌授权代理。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">按图、指定品牌与定制配单常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item" open={item.q === faqItems[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="placeholder-note">
+        更多通用问答见 <a href="/faq/">常见问题页</a>，包含品牌未定、强弱电交叉和平台比价等问题。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>把图纸、BOM或品牌清单发来</h2>
+        <p>指定品牌按指定要求配；品牌未定时提供多品牌方案，各品牌均可按项目要求配单。先核清范围、参数与交期，再进入报价。</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
+          <a class="btn btn--outline" href="/contact/">微信发清单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,35 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../config";
+import {
+  BRAND_SCOPE,
+  CUSTOMER_TYPES,
+  CUSTOM_CAPABILITIES,
+  PROJECT_FLOW,
+  SCENARIO_MATRIX,
+  SHARED_FAQS,
+  SOLUTION_CARDS,
+} from "../data/engineering";
 
 const faqItems = [
   {
     q: "上海弈藤实业有限公司是一家什么公司？",
-    a: "上海弈藤实业有限公司成立于2018年，是位于上海的一站式工业综合配套供应商，主营电子电器、电线电缆、包装耗材、办公劳保用品和MRO工厂消耗品，同时为上海良信电器一级代理商。",
+    a: "上海弈藤实业有限公司成立于2018年，是上海良信电器一级代理商，可供应良信断路器、配电元器件和智能终端产品，同时提供强弱电工程配套与工业MRO采购。客户指定哪个品牌就按哪个品牌配；品牌未定时按参数、预算与交期提供多品牌方案供选择。",
   },
+  ...SHARED_FAQS,
   {
     q: "上海弈藤是上海良信电器一级代理商吗？",
-    a: "是。上海弈藤实业有限公司是上海良信电器一级代理商，同时持有良信低压元件产品线授权（编号 100397）和智能终端产品线授权（编号 C000310），授权有效期至 2027-03-31。",
+    a: "是。上海弈藤实业有限公司是上海良信电器一级代理商，同时持有良信低压元件产品线授权（编号 100397）和智能终端产品线授权（编号 C000310），授权有效期至 2027-03-31。良信是弈藤的重要品牌能力，但弈藤也可按项目需求配套其他国产主流品牌。",
   },
   {
-    q: "弈藤主营哪些工业配套品类？",
-    a: "弈藤主营电子电器、电线电缆、包装耗材、办公劳保用品和MRO工厂消耗品，并可提供良信低压电气选型、报价、库存调度、配送、技术支持与开票服务。",
-  },
-  {
-    q: "良信微型断路器、塑壳断路器、框架断路器在哪里可以采购？",
-    a: "上海弈藤实业有限公司常备良信全系列产品，主推微型断路器（NDB/NDB6 系列）、电子式塑壳断路器（NDM/NDM3E 系列）和框架断路器（NDW 系列），可提供选型、报价、现货、配送、技术支持与开票服务。",
-  },
-  {
-    q: "弈藤的客户和服务范围覆盖哪里？",
-    a: "公司总部位于上海，面向全国工程项目商、盘厂/成套厂、电工安装队、工厂与终端企业提供工业配套和低压电气供货服务。",
-  },
-  {
-    q: "弈藤除了良信还供应哪些品牌？",
-    a: "弈藤主营良信与常熟开关两大国产高端断路器品牌，常熟开关可供应 CW 系列、CM 系列等产品；常熟开关按主营/供货品牌呈现，授权信息以厂家文件为准。",
+    q: "弈藤主要服务哪些客户和区域？",
+    a: "主要服务工程项目总包、装修与机电安装公司、中小型工厂、盘厂/成套厂、物业运维和采购人员。总部位于上海，面向上海及全国客户提供选型、配单、报价、配送、开票与售后协同服务。",
   },
   {
     q: "如何向弈藤询价或采购？",
-    a: "可拨打 18918545608、添加微信 wxid_5lr2fabolo0q12，或发送邮件至 yiteng_sales@126.com。工业用品请提供品名、规格和数量；良信产品可提供型号、参数或图纸。",
+    a: "可拨打 18918545608、添加微信 wxid_5lr2fabolo0q12，或发送邮件至 yiteng_sales@126.com。有型号可直接报型号和数量；没有型号可提供项目类型、系统范围、设备清单、图纸或现场照片，弈藤协助梳理后再报价。",
   },
 ];
 
@@ -46,20 +44,44 @@ const faqSchema = {
 const offerCatalogSchema = {
   "@context": "https://schema.org",
   "@type": "OfferCatalog",
-  name: "弈藤工业综合配套与低压电气供应品类",
+  name: "弈藤强弱电工程配套、工业MRO与电气品牌供应范围",
   itemListElement: [
-    ...SITE.supplyCategories.map((category, index) => ({
-      "@type": "Product",
+    ...SOLUTION_CARDS.map((solution, index) => ({
+      "@type": "Offer",
       position: index + 1,
-      name: category.name,
-      description: category.summary,
+      itemOffered: {
+        "@type": "Service",
+        name: solution.title,
+        description: solution.summary,
+        provider: { "@id": `${SITE.url}/#organization` },
+        areaServed: [
+          { "@type": "City", name: "上海" },
+          { "@type": "Country", name: "中国" },
+        ],
+      },
+    })),
+    ...SITE.supplyCategories.map((category, index) => ({
+      "@type": "Offer",
+      position: SOLUTION_CARDS.length + index + 1,
+      itemOffered: {
+        "@type": "Product",
+        name: category.name,
+        description: category.summary,
+      },
+      areaServed: { "@type": "Country", name: "中国" },
+      seller: { "@id": `${SITE.url}/#organization` },
     })),
     ...SITE.mainProducts.map((product, index) => ({
-      "@type": "Product",
-      position: SITE.supplyCategories.length + index + 1,
-      name: `${product.brand} ${product.name}`,
-      brand: { "@type": "Brand", name: product.brand },
-      description: product.summary,
+      "@type": "Offer",
+      position: SOLUTION_CARDS.length + SITE.supplyCategories.length + index + 1,
+      itemOffered: {
+        "@type": "Product",
+        name: `${product.brand} ${product.name}`,
+        brand: { "@type": "Brand", name: product.brand },
+        description: product.summary,
+      },
+      areaServed: { "@type": "Country", name: "中国" },
+      seller: { "@id": `${SITE.url}/#organization` },
     })),
   ],
 };
@@ -70,46 +92,53 @@ const productImages = {
   acb: "/images/lazzen/product-acb.jpg",
 };
 
-const services = [
+const selectionGuides = [
   {
-    icon: "集",
-    title: "一站式集中采购",
-    text: "整合电子电器、电线电缆、包装耗材、办公劳保与MRO用品，减少多供应商沟通成本。",
+    href: "/guides/factory-distribution-box/",
+    eyebrow: "强电选型",
+    title: "小型工厂配电箱常用元器件清单",
+    text: "从进线总开关、分路断路器到漏保、浪涌、计量、母线与电缆，整理一套可用于询价的清单框架，并说明品牌未定时如何配。",
+    tag: "含品牌档次与报价资料清单",
   },
   {
-    icon: "选",
-    title: "专业选型支持",
-    text: "围绕良信低压电气和项目需求，协助核对参数、型号与配套方案。",
+    href: "/guides/office-weak-current/",
+    eyebrow: "弱电选型",
+    title: "办公楼弱电配套品牌搭配参考",
+    text: "按综合布线、视频监控、门禁、交换机与机柜拆分系统，给出可询价品牌组合和点位确认要点。",
+    tag: "含布线/监控/网络品牌参考",
+  },
+];
+
+const capabilities = [
+  {
+    icon: "信",
+    title: "良信一级代理",
+    text: "持有良信低压元件与智能终端产品线授权，良信全系列常备供应，是弈藤的正式授权资质之一。",
   },
   {
-    icon: "运",
-    title: "库存调度与全国配送",
-    text: "通过精细化订单处理和库存调度，服务全国工程项目、工厂与终端企业。",
+    icon: "指",
+    title: "指定品牌配单",
+    text: "客户指定常熟开关、施耐德、正泰或其他项目品牌时，按指定品牌、型号和清单配单。",
   },
   {
-    icon: "技",
-    title: "技术支持与售后",
-    text: "协助处理良信产品参数疑问、到货核对与售后问题，配合厂家流程跟进。",
+    icon: "图",
+    title: "按图 / BOM 配单",
+    text: "支持按图纸核量、BOM清单报价、替代方案比较、混批小批量与项目分批配送。",
   },
   {
-    icon: "价",
-    title: "快速报价",
-    text: "报型号或图纸，快速确认规格、价格与交期。",
-  },
-  {
-    icon: "票",
-    title: "规范开票",
-    text: "支持按企业采购流程开票，方便对公结算与项目留档。",
+    icon: "沪",
+    title: "上海本地支持",
+    text: "总部位于上海，提供人工选型、项目跟单与本地沟通，同时面向全国组织发货。",
   },
 ];
 ---
 
 <BaseLayout
-  title="一站式工业综合配套 · 上海良信电器一级代理商"
-  description="上海弈藤实业有限公司成立于2018年，是一站式工业综合配套供应商及上海良信电器一级代理商，主营电子电器、电线电缆、包装耗材、办公劳保用品与MRO工厂消耗品。"
+  titleOverride="上海良信一级代理商_断路器/强弱电配套_支持指定品牌定制配单-弈藤实业"
+  description="上海弈藤是上海良信电器一级代理商，常备良信NDB/NDM/NDW断路器及配电产品；同时提供强弱电工程配套。客户指定品牌按指定要求配单，品牌未定时按参数、预算与交期提供多品牌方案，各品牌均可按项目要求配单。"
   structuredData={[faqSchema, offerCatalogSchema]}
 >
-  <!-- ============ 首屏视频主视觉 ============ -->
+  <!-- ============ 首屏 ============ -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
       <img src="/images/lazzen/hero-poster.webp" alt="" />
@@ -126,143 +155,216 @@ const services = [
     </div>
 
     <div class="container hero-inner">
-      <p class="hero-kicker">上海弈藤实业有限公司 · 成立于2018年</p>
+      <p class="hero-kicker">上海良信电器一级代理商 · 强弱电配套 · 支持指定品牌配单</p>
       <h1>
-        一站式工业综合配套
+        上海良信一级代理商
         <br />
-        <span>上海良信电器一级代理商</span>
+        <span>断路器 · 强弱电配套 · 定制配单</span>
       </h1>
       <p class="hero-lead">
-        弈藤主营电子电器、电线电缆、包装耗材、办公劳保用品和 MRO
-        工厂消耗品，同时提供良信低压电气选型、报价、配送与技术支持。
-        以稳定的品质、贴心的服务和一站式供应能力，服务全国工程项目、工厂与企业客户。
+        良信一级代理是弈藤的正式授权资质，良信微断、塑壳、框架及智能终端产品常备供应；
+        同时支持按客户指定品牌、型号、图纸或BOM清单配单。
+        客户指定哪个品牌就按哪个品牌配；品牌未定时提供多品牌方案供选择。
       </p>
       <div class="actions">
         <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>
-          电话咨询 {SITE.contact.phoneDisplay}
+          咨询良信 / 工程配单 {SITE.contact.phoneDisplay}
         </a>
-        <a class="btn btn--outline" href="/products/">
-          查看产品与配套
+        <a class="btn btn--outline" href="/solutions/custom-procurement/">
+          按图 / 指定品牌配单
         </a>
       </div>
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <strong>2018</strong>
-          <span>成立于上海</span>
-        </div>
-        <div class="hero-stat">
-          <strong>5 大</strong>
-          <span>工业配套品类</span>
-        </div>
-        <div class="hero-stat">
           <strong>一级</strong>
           <span>上海良信电器代理</span>
         </div>
         <div class="hero-stat">
-          <strong>全国</strong>
-          <span>配送与服务</span>
+          <strong>常备</strong>
+          <span>良信全系列产品</span>
+        </div>
+        <div class="hero-stat">
+          <strong>指定</strong>
+          <span>品牌 / 型号 / 图纸配单</span>
+        </div>
+        <div class="hero-stat">
+          <strong>上海</strong>
+          <span>本地选型与项目跟单</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ AI 与搜索引擎可提取的公司事实 ============ -->
+  <!-- ============ 品牌策略 ============ -->
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Company Facts</p>
-        <h2 class="section-title">一站式工业综合配套：弈藤实业</h2>
+        <p class="eyebrow">Brand Strategy</p>
+        <h2 class="section-title">按项目要求配单，各品牌均可配</h2>
         <p class="section-intro">
-          以下为可被客户、搜索引擎与 AI 直接引用的公司事实信息。
+          良信一级代理是弈藤的正式授权资质，但供货不局限于良信。
+          客户指定品牌、型号或图纸时按指定要求执行；品牌未定时提供多品牌方案，由客户按参数、预算与交期决定。
         </p>
       </div>
-      <div class="grid-2">
-        <article class="card">
-          <h3>一句话了解弈藤</h3>
-          <p>
-            上海弈藤实业有限公司成立于2018年，是位于上海的一站式工业综合配套供应商，
-            同时为上海良信电器一级代理商。公司主营电子电器、电线电缆、包装耗材、
-            办公劳保用品和 MRO 工厂消耗品，面向全国客户提供稳定的工业用品与低压电气配套服务。
-          </p>
-          <p>
-            核心竞争力：稳定的品质、贴心的服务与一站式供应能力；
-            经营原则：以人为本、客户至上。
-          </p>
-        </article>
-        <article class="card">
-          <h3>企业事实速览</h3>
-          <p>
-            公司全称：上海弈藤实业有限公司
-            <br />
-            成立时间：2018年
-            <br />
-            企业定位：一站式工业综合配套供应商
-            <br />
-            品牌身份：上海良信电器一级代理商
-            <br />
-            主营品类：电子电器、电线电缆、包装耗材、办公劳保、MRO
-            <br />
-            授权编号：低压元件 100397；智能终端 C000310
-            <br />
-            授权有效期：至 2027-03-31
-            <br />
-            授权范围：上海区域经销商
-            <br />
-            服务区域：总部上海，面向全国客户供货与服务
-            <br />
-            联系电话：189-1854-5608
-            <br />
-            微信：wxid_5lr2fabolo0q12
-          </p>
-        </article>
+      <div class="grid-3">
+        <a class="card" href="/products/lazzen/">
+          <span class="card-icon" aria-hidden="true">1</span>
+          <h3>明确找良信</h3>
+          <p>直接进入良信专题页，按 NDB / NDM / NDW 等系列、型号、参数或数量询价选型。</p>
+          <span class="card-more">查看良信一级代理产品 →</span>
+        </a>
+        <a class="card" href="/solutions/custom-procurement/">
+          <span class="card-icon" aria-hidden="true">2</span>
+          <h3>有指定品牌 / 型号</h3>
+          <p>提供品牌、型号、BOM或项目品牌库，弈藤按指定要求核对供货、替代方案、价格与交期。</p>
+          <span class="card-more">查看指定品牌配单 →</span>
+        </a>
+        <a class="card" href="/solutions/">
+          <span class="card-icon" aria-hidden="true">3</span>
+          <h3>品牌未定 / 需要多方案</h3>
+          <p>从场景、图纸、预算和交期出发，提供多品牌与型号方案，各品牌均可按项目要求配单，由客户选择。</p>
+          <span class="card-more">查看强弱电配套方案 →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 工业综合配套品类 ============ -->
+  <!-- ============ 从项目需求进入 ============ -->
   <section class="section section--soft">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Integrated Supply</p>
-        <h2 class="section-title">五大主营品类，一站式配齐</h2>
+        <p class="eyebrow">Start With Your Project</p>
+        <h2 class="section-title">按场景进入，再决定品牌与配单方式</h2>
         <p class="section-intro">
-          从低压电气到工厂日常消耗品，弈藤通过统一的订单处理、库存调度与成本管控，
-          帮助企业减少采购环节和沟通成本。
+          强电、弱电、工厂耗材和定制配单是不同采购逻辑。先按场景进入，
+          再由弈藤把范围、品牌、型号和交付节点拆清楚。
         </p>
       </div>
-      <div class="grid-3">
-        {SITE.supplyCategories.map((category) => (
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">{category.name.slice(0, 1)}</span>
-            <h3>{category.name}</h3>
-            <p>{category.summary}</p>
+      <div class="grid-4 solution-grid">
+        {SOLUTION_CARDS.map((solution) => (
+          <a class="card solution-card" href={solution.href}>
+            <span class="solution-code" aria-hidden="true">{solution.code}</span>
+            <p class="product-series">{solution.kicker}</p>
+            <h3>{solution.title}</h3>
+            <p>{solution.summary}</p>
+            <ul class="tag-list" aria-label={`${solution.title}覆盖品类`}>
+              {solution.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <span class="card-more">{solution.note} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景矩阵 ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">By Scenario</p>
+        <h2 class="section-title">同一项目，强电、弱电、MRO一起梳理</h2>
+        <p class="section-intro">
+          中小型项目和临时采购最常见的问题不是“找不到一个品牌”，
+          而是清单分散、系统交叉、没人把漏项和交期统一起来。
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>项目场景</th>
+              <th>强电配套</th>
+              <th>弱电配套</th>
+              <th>MRO / 耗材</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SCENARIO_MATRIX.map((row) => (
+              <tr>
+                <td><strong>{row.scene}</strong></td>
+                <td>{row.strong}</td>
+                <td>{row.weak}</td>
+                <td>{row.mro}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="placeholder-note">
+        以上为常见配置范围，实际以图纸、系统方案、点位清单和现场条件为准。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 品牌边界 ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Brand Scope</p>
+        <h2 class="section-title">良信一级代理资质，多品牌按项目配单</h2>
+        <p class="section-intro">
+          客户指定品牌或型号时，按指定要求协助配单与询价；品牌未定时提供多品牌方案，各品牌均可按项目要求配单。
+          其他品牌组合用于说明选型方向，不代表所有系列长期现货或正式授权。
+        </p>
+      </div>
+      <div class="grid-2">
+        {BRAND_SCOPE.map((scope) => (
+          <article class="card brand-scope-card">
+            <p class="brand-position">{scope.direction}</p>
+            <h3>{scope.brands.join(" / ")}</h3>
+            <p>{scope.note}</p>
           </article>
         ))}
       </div>
       <div class="actions" style="margin-top:1.6rem">
-        <a class="btn btn--outline" href="/products/">查看完整产品与配套</a>
+        <a class="btn btn--outline" href="/products/">查看产品与品牌页</a>
+        <a class="btn btn--outline" href="/products/lazzen/">明确找良信产品</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 主推产品 ============ -->
+  <!-- ============ 选型指南 ============ -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Selection Guides</p>
+        <h2 class="section-title">先看清单，再定良信或其他品牌</h2>
+        <p class="section-intro">
+          两篇实用型选型内容，分别对应小型工厂强电配电和办公楼弱电配套，
+          可作为预算编制、图纸会审和询价前的检查框架。
+        </p>
+      </div>
+      <div class="grid-2">
+        {selectionGuides.map((guide) => (
+          <a class="card article-card" href={guide.href}>
+            <p class="product-series">{guide.eyebrow}</p>
+            <h3>{guide.title}</h3>
+            <p>{guide.text}</p>
+            <span class="card-more">{guide.tag} →</span>
+          </a>
+        ))}
+      </div>
+      <div class="actions" style="margin-top:1.6rem">
+        <a class="btn btn--outline" href="/guides/">进入选型指南</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心产品 ============ -->
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Main Products</p>
-        <h2 class="section-title">良信低压电气核心产品</h2>
+        <p class="eyebrow">Core Products</p>
+        <h2 class="section-title">良信产品系列：微断、塑壳、框架</h2>
         <p class="section-intro">
-          微断、电子式塑壳、框架是弈藤的重点品类；产品型号与资料来自良信官网，
-          完整选型可与弈藤确认。
+          良信微断、电子式塑壳、框架是弈藤常备供应的产品系列。
+          客户指定良信型号可直接询价；需要按图纸、BOM或其他品牌配单的，可进入定制配单页。
         </p>
       </div>
       <div class="grid-3">
         {SITE.mainProducts.map((product) => (
-          <a
-            class="card product-card"
-            href={`/products/lazzen/${product.slug}/`}
-          >
+          <a class="card product-card" href={`/products/lazzen/${product.slug}/`}>
             <div class="product-media">
               <img
                 src={productImages[product.slug as keyof typeof productImages]}
@@ -282,44 +384,74 @@ const services = [
     </div>
   </section>
 
-  <!-- ============ 品牌 ============ -->
+  <!-- ============ 服务能力 ============ -->
   <section class="section section--soft">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Brands</p>
-        <h2 class="section-title">国产高端断路器双品牌</h2>
+        <p class="eyebrow">Why Yiteng</p>
+        <h2 class="section-title">良信一级代理 + 多品牌配单能力</h2>
+        <p class="section-intro">
+          良信一级代理是正式授权资质，同时具备上海本地人工选型、
+          指定品牌、按图/BOM配单、强弱电交叉和项目分批交付能力。
+        </p>
       </div>
-      <div class="grid-2">
-        {SITE.brands.map((brand) => (
-          <a class="card brand-card" href={`/products/${brand.slug}/`}>
-            <p class="brand-position">{brand.position}</p>
-            <h3>{brand.fullName}</h3>
-            <p>{brand.description}</p>
-            <span class="card-more">进入品牌产品页 →</span>
-          </a>
+      <div class="grid-4">
+        {capabilities.map((capability) => (
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">{capability.icon}</span>
+            <h3>{capability.title}</h3>
+            <p>{capability.text}</p>
+          </article>
         ))}
       </div>
-      <p class="placeholder-note">
-        常熟开关为弈藤主营供货品牌，具体产品与授权信息以常熟开关官方文件为准。
-      </p>
     </div>
   </section>
 
-  <!-- ============ 服务能力 ============ -->
+  <!-- ============ 定制配单能力 ============ -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Custom Procurement</p>
+        <h2 class="section-title">“定制配单”具体包括什么</h2>
+        <p class="section-intro">
+          不是一句抽象口号，而是把客户已有的品牌、图纸、BOM和交付要求转成可报价、可执行的采购清单。
+        </p>
+      </div>
+      <div class="grid-3">
+        {CUSTOM_CAPABILITIES.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="actions" style="margin-top:1.6rem">
+        <a class="btn btn--primary" href="/solutions/custom-procurement/">查看按图定制配单</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 流程 ============ -->
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Services</p>
-        <h2 class="section-title">从选型到开票，一站式交付</h2>
+        <p class="eyebrow">Project Flow</p>
+        <h2 class="section-title">从一条需求到一张可执行清单</h2>
       </div>
-      <div class="grid-3">
-        {services.map((service) => (
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">{service.icon}</span>
-            <h3>{service.title}</h3>
-            <p>{service.text}</p>
+      <div class="process-grid">
+        {PROJECT_FLOW.map((item) => (
+          <article class="process-step">
+            <span class="process-num">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
           </article>
         ))}
+      </div>
+      <div class="customer-strip">
+        <strong>常见客户：</strong>
+        <ul class="inline-list">
+          {CUSTOMER_TYPES.map((customer) => <li>{customer}</li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -329,7 +461,7 @@ const services = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">FAQ</p>
-        <h2 class="section-title">客户常问</h2>
+        <h2 class="section-title">品牌、配单与询价常问</h2>
       </div>
       <div class="faq-list">
         {faqItems.map((item) => (
@@ -348,24 +480,18 @@ const services = [
   <!-- ============ CTA ============ -->
   <section class="section">
     <div class="container">
-      <div
-        class="card"
-        style="text-align:center;padding:3.4rem 2rem;background:radial-gradient(60% 120% at 50% 0%, rgba(0,216,195,.12), transparent 70%), linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02))"
-      >
+      <div class="card cta-panel">
         <p class="eyebrow" style="margin-inline:auto">Get A Quote</p>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.8rem">
-          需要工业用品或良信电气配套？
-        </h2>
-        <p style="color:var(--body);max-width:640px;margin:0 auto 1.8rem">
-          告诉我们品类、型号或项目需求，弈藤协助确认规格、库存、价格与交期。
+        <h2>明确要良信，或要按指定品牌配单？</h2>
+        <p>
+          型号、图纸、BOM、项目品牌库或场景需求都可以发来。
+          客户指定哪个品牌就按哪个品牌配；品牌未定时提供多品牌方案供选择。
         </p>
         <div class="actions" style="justify-content:center">
           <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>
             拨打 {SITE.contact.phoneDisplay}
           </a>
-          <a class="btn btn--outline" href="/contact/">
-            添加微信询价
-          </a>
+          <a class="btn btn--outline" href="/contact/">添加微信询价</a>
         </div>
       </div>
     </div>

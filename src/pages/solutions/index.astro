@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+import {
+  CUSTOMER_TYPES,
+  PROJECT_FLOW,
+  SCENARIO_MATRIX,
+  SHARED_FAQS,
+  SOLUTION_CARDS,
+} from "../../data/engineering";
+
+const faqItems = [
+  ...SHARED_FAQS,
+  {
+    q: "上海本地项目可以上门沟通吗？",
+    a: "弈藤总部位于上海市浦东新区。上海本地项目可先通过电话或微信沟通清单与场景，是否需要现场沟通、送样或对接，根据项目范围、地点和采购阶段另行确认。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "强弱电工程配套方案",
+  description:
+    "上海弈藤具备良信一级代理资质，提供强电、弱电、MRO与按图定制配单方案；客户指定品牌按指定要求配单，品牌未定时提供多品牌方案，各品牌均可按项目要求配单。",
+  url: `${SITE.url}/solutions/`,
+  about: [
+    { "@type": "Thing", name: "良信一级代理" },
+    { "@type": "Thing", name: "强电工程配套" },
+    { "@type": "Thing", name: "弱电工程配套" },
+    { "@type": "Thing", name: "按图定制配单" },
+    { "@type": "Thing", name: "工业MRO" },
+  ],
+  provider: { "@id": `${SITE.url}/#organization` },
+};
+---
+
+<BaseLayout
+  titleOverride="强弱电工程配套_断路器/电缆/综合布线_上海配单供应-弈藤实业"
+  description="上海弈藤具备良信一级代理资质，提供强弱电工程配套：强电含配电箱元器件、断路器、电缆，弱电含综合布线、监控、门禁、交换机，并支持指定品牌、图纸或BOM定制配单。"
+  path="/solutions/"
+  structuredData={[collectionSchema, faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Engineering Solutions</p>
+      <h1>强弱电工程配套：良信一级代理，多品牌按项目配单</h1>
+      <p>
+        良信一级代理是弈藤的正式授权资质；客户指定品牌、型号或图纸时，按客户要求配单；
+        品牌未定时提供多品牌方案，各品牌均可按项目要求配单。强电、弱电、MRO和按图定制可以分别处理，也可以合并配单。
+      </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>
+          电话咨询 {SITE.contact.phoneDisplay}
+        </a>
+        <a class="btn btn--outline" href="/contact/">发清单 / 图纸询价</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Choose Your Scope</p>
+        <h2 class="section-title">先选项目范围，再按指定品牌或参数配单</h2>
+        <p class="section-intro">
+          四类需求可以单独采购，也可以在同一个项目里合并配单。
+          每类页面都列出了常见系统、选型关注点和多品牌配单边界。
+        </p>
+      </div>
+      <div class="grid-4 solution-grid">
+        {SOLUTION_CARDS.map((solution) => (
+          <a class="card solution-card" href={solution.href}>
+            <span class="solution-code" aria-hidden="true">{solution.code}</span>
+            <p class="product-series">{solution.kicker}</p>
+            <h3>{solution.title}</h3>
+            <p>{solution.summary}</p>
+            <ul class="tag-list" aria-label={`${solution.title}覆盖品类`}>
+              {solution.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <span class="card-more">查看方案 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Scenario Matrix</p>
+        <h2 class="section-title">按场景查看强弱电与MRO组合</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>项目场景</th>
+              <th>强电</th>
+              <th>弱电</th>
+              <th>MRO / 耗材</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SCENARIO_MATRIX.map((row) => (
+              <tr>
+                <td><strong>{row.scene}</strong></td>
+                <td>{row.strong}</td>
+                <td>{row.weak}</td>
+                <td>{row.mro}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How It Works</p>
+        <h2 class="section-title">从需求梳理到交付的五个步骤</h2>
+      </div>
+      <div class="process-grid">
+        {PROJECT_FLOW.map((item) => (
+          <article class="process-step">
+            <span class="process-num">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">适合谁</p>
+          <h2>中小项目与工厂采购，更适合有人跟单的配单方式</h2>
+          <ul class="check-list">
+            {CUSTOMER_TYPES.map((customer) => <li>{customer}</li>)}
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">合作模式</p>
+          <h2>良信一级代理资质，多品牌均可按项目配单</h2>
+          <p>
+            良信一级代理是弈藤的正式授权资质；客户有品牌库或指定型号时，按指定要求协助配单与询价。
+            品牌未定时提供多品牌方案，各品牌均可按项目要求配单，更适合强弱电交叉、清单不完整和定制采购项目。
+          </p>
+          <div class="actions" style="margin-top:1.2rem">
+            <a class="btn btn--outline" href="/guides/">查看选型指南</a>
+            <a class="btn btn--outline" href="/faq/">查看常见问题</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">工程配单常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item" open={item.q === faqItems[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>把项目场景发来，先判断该怎么配</h2>
+        <p>不需要一开始就有完整品牌和型号，提供图纸、清单或现场需求即可开始。</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
+          <a class="btn btn--outline" href="/contact/">微信咨询</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

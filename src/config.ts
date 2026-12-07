@@ -10,10 +10,10 @@ export const SITE = {
   url: "https://www.yitengbot.com",
 
   description:
-    "上海弈藤实业有限公司成立于2018年，是位于上海的一站式工业综合配套供应商，同时为上海良信电器一级代理商。公司主营电子电器、电线电缆、包装耗材、办公劳保用品与MRO工厂消耗品，并提供良信低压电气选型、报价、配送和技术支持。",
+    "上海弈藤实业有限公司成立于2018年，是上海良信电器一级代理商，可供应良信断路器、配电元器件及智能终端产品，同时提供强弱电工程配套与工业MRO采购。客户指定品牌按指定要求配单，品牌未定时按参数、预算与交期提供多品牌方案，各品牌均可按项目要求配单。强电覆盖配电箱元器件、断路器、电缆，弱电覆盖综合布线、监控、门禁与交换机。",
 
   foundedYear: "2018",
-  positioning: "一站式工业综合配套供应商",
+  positioning: "良信一级代理 + 强弱电工程配套与工业MRO供应商",
   slogan: "以人为本，客户至上",
 
   contact: {
@@ -22,7 +22,7 @@ export const SITE = {
     email: "yiteng_sales@126.com",
     wechatId: "wxid_5lr2fabolo0q12",
     address: "上海市浦东新区航川路18号 A栋 220",
-    serviceNote: "总部位于上海，面向全国客户提供工业用品与低压电气配套服务",
+    serviceNote: "总部位于上海，面向全国客户提供强弱电工程配套、工业MRO与低压电气供应服务",
   },
 
   // 网站备案信息（展示于全站页脚）
@@ -34,7 +34,9 @@ export const SITE = {
   // 导航菜单
   nav: [
     { href: "/", label: "首页" },
-    { href: "/products/", label: "产品与配套" },
+    { href: "/solutions/", label: "工程配套" },
+    { href: "/products/", label: "产品与品牌" },
+    { href: "/guides/", label: "选型指南" },
     { href: "/services/", label: "服务支持" },
     { href: "/about/", label: "关于弈藤" },
     { href: "/faq/", label: "常见问题" },
@@ -79,23 +81,23 @@ export const SITE = {
       name: "常熟开关",
       fullName: "常熟开关制造有限公司",
       site: "https://www.riyue.com.cn/",
-      position: "主营/供货品牌",
+      position: "指定品牌配单 / 供货",
       description:
-        "常熟开关是国内高端低压电器品牌，主打智能型万能式断路器 CW 系列、塑料外壳式断路器 CM 系列、自动转换开关 CA/CAP 系列等。",
+        "常熟开关是国内高端低压电器品牌，产品覆盖智能型万能式断路器 CW 系列、塑料外壳式断路器 CM 系列、自动转换开关 CA/CAP 系列等。",
     },
   ],
 
-  // 一站式工业综合配套品类
+  // 工程配套与工业MRO品类
   supplyCategories: [
     {
-      name: "电子电器",
+      name: "电气与工程配套",
       summary:
-        "提供良信低压电气、断路器等核心产品，并围绕项目需求进行型号确认、报价与配套供货。",
+        "围绕强电配电与弱电系统，提供断路器、配电箱元器件、电缆、综合布线、监控、门禁、交换机及辅材的选型与配单。",
     },
     {
       name: "电线电缆",
       summary:
-        "面向工厂、工程项目与日常运维需求，协助匹配规格、数量、交期与整体采购方案。",
+        "面向工厂、工程项目与日常运维需求，协助匹配导体、截面积、芯数、阻燃/耐火要求、数量与交期。",
     },
     {
       name: "包装耗材",
@@ -114,7 +116,7 @@ export const SITE = {
     },
   ],
 
-  // 主营/主推产品
+  // 常用产品
   mainProducts: [
     {
       slug: "mcb",

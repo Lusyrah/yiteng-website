@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+
+const mroGroups = [
+  {
+    title: "电气与维护耗材",
+    items: "电线电缆、断路器及低压电气常用件、端子、胶带、扎带、灯具、插座、工具与维护辅材",
+    note: "适合工厂维修、设备保养、装修施工和项目临时补货。",
+  },
+  {
+    title: "包装与仓储耗材",
+    items: "包装材料、打包耗材、标签、胶带、防护材料及仓储常用物资",
+    note: "可按月用量、安全库存和补货周期集中采购。",
+  },
+  {
+    title: "劳保与安全用品",
+    items: "手套、防护用品、工作服、安全鞋及现场常用安全物资",
+    note: "规格、标准和数量按岗位与企业采购要求确认。",
+  },
+  {
+    title: "办公与日常物资",
+    items: "办公用品、清洁用品、常用低值易耗品与行政后勤物资",
+    note: "适合中小企业合并订单，减少零散采购频次。",
+  },
+];
+
+const faqItems = [
+  {
+    q: "MRO / 工业耗材可以按清单集中采购吗？",
+    a: "可以。可提供现有采购清单、月度用量或常用物资明细，弈藤按电气耗材、包装、劳保、办公和清洁等类别整理，再确认品牌、规格、数量、库存与交期。",
+  },
+  {
+    q: "可以只采购少量或临时补货吗？",
+    a: "可以先说明品名、规格、数量和到货时间。弈藤会根据现货、起订量、物流和采购成本判断是否适合供货，具体以小批量询价结果为准。",
+  },
+  {
+    q: "工厂强弱电和MRO可以一起报吗？",
+    a: "可以按项目或工厂采购范围合并整理。强电设备、弱电系统和日常MRO物资可以统一沟通，但仍建议按品类拆分清单，便于比价、验收和后续补货。",
+  },
+  {
+    q: "上海以外的工厂可以供货吗？",
+    a: "总部位于上海，可面向全国客户组织发货。外地项目需结合品类、数量、物流方式、交期和售后要求确认具体方案。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "工厂MRO与工业耗材集中采购",
+  description:
+    "上海弈藤为工厂、装修公司与项目总包提供电气耗材、包装、劳保、办公与日常维护物资的集中采购、补货、配送与开票服务。",
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: [
+    { "@type": "City", name: "上海" },
+    { "@type": "Country", name: "中国" },
+  ],
+  serviceType: ["MRO工业耗材", "工厂耗材集中采购", "包装耗材", "劳保用品", "电气耗材"],
+  audience: {
+    "@type": "BusinessAudience",
+    name: "工厂、装修公司、项目总包与物业运维团队",
+  },
+};
+---
+
+<BaseLayout
+  titleOverride="工厂MRO与工业耗材配套_电气/包装/劳保_上海一站式采购-弈藤实业"
+  description="上海弈藤提供工厂MRO与工业耗材集中采购：电气耗材、电线电缆、包装材料、劳保用品、办公与清洁物资。支持上海本地项目沟通、全国发货、按清单配单与持续补货。"
+  path="/solutions/mro/"
+  structuredData={[serviceSchema, faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">MRO Supply</p>
+      <h1>工厂MRO与工业耗材：从零散采购到集中补货</h1>
+      <p>
+        工厂、装修公司和项目总包常同时采购电气耗材、包装材料、劳保用品与办公物资。
+        弈藤可按使用部门、库存周期和项目节点整理清单，减少多家询价、重复下单和漏货。
+      </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>发耗材清单询价</a>
+        <a class="btn btn--outline" href="/services/">查看采购服务</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Supply Scope</p>
+        <h2 class="section-title">MRO与工业耗材覆盖范围</h2>
+        <p class="section-intro">
+          不要求一开始就有完整目录。可先从常用清单、历史采购记录或一个月的实际用量开始梳理。
+        </p>
+      </div>
+      <div class="grid-2">
+        {mroGroups.map((group) => (
+          <article class="card">
+            <h3>{group.title}</h3>
+            <p>{group.items}</p>
+            <p class="placeholder-note" style="margin-bottom:0">{group.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <p class="eyebrow">Suitable For</p>
+          <h2>适合哪些采购场景</h2>
+          <ul class="check-list">
+            <li>工厂设备维护、产线改造与日常耗材补货</li>
+            <li>装修与机电安装项目的施工辅材和劳保用品</li>
+            <li>项目总包多品类合并询价与分批交付</li>
+            <li>物业、园区和商业空间的日常维护物资</li>
+            <li>中小企业减少供应商数量、统一开票口径</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Supply Logic</p>
+          <h2>集中采购不等于所有品类都最低价</h2>
+          <p>
+            弈藤的价值在于减少沟通与跟单成本，把常用物资、项目急件和补货节奏放在同一套采购流程里。
+            对标准化、大批量物资，仍建议结合平台价格、品牌渠道和交期进行比价。
+          </p>
+          <p>
+            采购前建议区分常备品、项目专用品和临时急件，分别确认库存、起订量、替代方案和交付周期。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Quote Checklist</p>
+        <h2 class="section-title">询价时提供这些信息即可开始</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">单</span>
+          <h3>采购清单</h3>
+          <p>品名、品牌、规格型号、数量、单位；没有型号可提供用途或参考图片。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">期</span>
+          <h3>交付要求</h3>
+          <p>到货时间、分批节点、收货地址、物流方式与验收要求。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">票</span>
+          <h3>商务信息</h3>
+          <p>是否需要开票、对公结算、报价单格式、项目名称与留档要求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">MRO采购常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item" open={item.q === faqItems[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card cta-panel">
+        <h2>把常用耗材清单发来，先做一轮配单</h2>
+        <p>可从一份历史采购单开始，逐步整理常备、补货和项目专用物资。</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>{SITE.contact.phoneDisplay}</a>
+          <a class="btn btn--outline" href="/contact/">微信咨询</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,293 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE } from "../../config";
+
+const components = [
+  {
+    part: "进线隔离 / 总开关",
+    role: "隔离电源、承担总回路保护，并作为检修边界",
+    params: "额定电流、分断能力 Icu/Ics、极数、固定式或抽屉式、脱扣器类型",
+    brandNote: "常用框架断路器或大规格塑壳断路器；品牌按项目指定或国产主流方向确认。",
+  },
+  {
+    part: "母线 / 分配系统",
+    role: "把进线电能分配到各分路，保证柜内载流与绝缘",
+    params: "铜排规格、载流量、绝缘支撑、相序、端子与进出线方式",
+    brandNote: "通常与柜体、断路器和成套厂方案一起确认。",
+  },
+  {
+    part: "分路断路器",
+    role: "对动力、照明、插座和设备回路做短路与过载保护",
+    params: "额定电流、极数、脱扣曲线 B/C/D、分断能力、单相/三相",
+    brandNote: "良信、常熟开关等国产主流品牌可作为选型比较方向，最终按参数与预算确认。",
+  },
+  {
+    part: "漏电保护",
+    role: "对人员触电风险较高的回路提供剩余电流保护",
+    params: "额定剩余动作电流、动作时间、极数、是否带过流保护、上下级配合",
+    brandNote: "是否设置、设置在哪一级应由设计和现场规范确定，不能仅按价格选择。",
+  },
+  {
+    part: "浪涌保护器（SPD）",
+    role: "抑制雷击或操作过电压对配电和设备的影响",
+    params: "保护等级、最大放电电流、电压保护水平、后备保护、接地条件",
+    brandNote: "需结合建筑防雷分级、进线位置和设备重要性选型。",
+  },
+  {
+    part: "计量与监测",
+    role: "记录总用电或分区电量，支持能耗分析与费用分摊",
+    params: "电压电流、电能计量、精度、通讯协议、安装方式与数据平台",
+    brandNote: "是否需要远程通讯取决于项目运维要求，不建议不加区分地加满功能。",
+  },
+  {
+    part: "控制与电机保护",
+    role: "控制泵、风机、输送线等电机负载，并提供过载保护",
+    params: "接触器容量、热继电器范围、控制电压、启动方式、联动逻辑",
+    brandNote: "需与电机功率、启动电流、控制回路和现场操作方式匹配。",
+  },
+  {
+    part: "电缆、端子与辅材",
+    role: "完成柜内外连接、标识、绝缘与安装",
+    params: "导体材质、截面积、芯数、阻燃/耐火、端子规格、线槽与标识",
+    brandNote: "电缆和辅材容易被漏项，应按敷设路径与长度单独核算。",
+  },
+];
+
+const quoteInputs = [
+  "配电系统图或单线图；没有图纸时提供总容量、进线规格与回路需求",
+  "每个回路的用途、功率、数量、单相/三相和是否需要漏电保护",
+  "安装环境：室内/室外、粉尘、潮湿、腐蚀、海拔与柜体安装方式",
+  "短路分断、极数、脱扣曲线、通讯、计量和附件要求",
+  "柜体尺寸、进出线方式、母线与端子要求，以及是否由成套厂集成",
+  "电缆规格、长度、敷设方式、阻燃/耐火要求与交付批次",
+  "品牌指定、预算范围、项目节点、开票与质保资料要求",
+];
+
+const faqItems = [
+  {
+    q: "小型工厂配电箱一般要配哪些元器件？",
+    a: "常见包括进线总开关、分路断路器、漏电保护、浪涌保护、计量与监测、接触器/热继电器、母线端子、电缆和柜内辅材。具体配置取决于负荷、回路、安装环境和设计要求，不能直接套用固定清单。",
+  },
+  {
+    q: "配电箱品牌怎么选？良信、常熟开关适合吗？",
+    a: "良信和常熟开关都是国产低压电气常见品牌方向。良信是弈藤授权代理品牌，常熟开关为弈藤供货品牌。选型时应比较同一电流、极数、分断能力、脱扣曲线和附件条件下的系列与价格，而不是只比较品牌名或最低单价。",
+  },
+  {
+    q: "只有总功率，没有回路清单，可以报价吗？",
+    a: "可以先做初步沟通，但通常无法直接形成准确报价。还需要拆分回路用途、单相/三相、负载类型、开关规格、电缆长度和安装要求。弈藤可协助列出待确认项，再逐步形成可询价清单。",
+  },
+  {
+    q: "配电箱报价为什么不同供应商差异很大？",
+    a: "常见原因包括品牌系列不同、分断能力不同、极数与附件不同、是否含漏保/浪涌/计量、柜体与母线规格不同、电缆是否计入、税费与交期不同。比价时应逐项对齐型号、数量、附件和交付范围。",
+  },
+  {
+    q: "弈藤能提供配电箱成套设计与验收吗？",
+    a: "弈藤主要提供元器件选型、配单、报价、供货、配送和售后协同。配电系统设计、负荷计算、短路校验、成套柜制造、施工安装与验收应由具备相应资质和责任的单位完成，弈藤可配合按图纸和清单供货。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "小型工厂配电箱常用元器件清单（含品牌与报价资料建议）",
+  description:
+    "小型工厂配电箱元器件清单与选型参数指南，覆盖总开关、分路断路器、漏电、浪涌、计量、控制、母线与电缆，并说明品牌未定时如何询价。",
+  datePublished: "2026-12-07",
+  dateModified: "2026-12-07",
+  inLanguage: "zh-CN",
+  mainEntityOfPage: `${SITE.url}/guides/factory-distribution-box/`,
+  author: { "@id": `${SITE.url}/#organization` },
+  publisher: { "@id": `${SITE.url}/#organization` },
+  about: ["小型工厂配电箱", "断路器选型", "低压电气采购", "配电箱元器件清单"],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: SITE.url },
+    { "@type": "ListItem", position: 2, name: "选型指南", item: `${SITE.url}/guides/` },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "小型工厂配电箱元器件清单",
+      item: `${SITE.url}/guides/factory-distribution-box/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  titleOverride="小型工厂配电箱元器件清单_断路器/漏保/电缆选型与品牌建议-弈藤实业"
+  description="小型工厂配电箱常用元器件清单：进线总开关、分路断路器、漏电保护、浪涌保护、计量、控制、母线与电缆的选型参数，并说明良信、常熟开关等国产主流品牌及报价所需资料。"
+  path="/guides/factory-distribution-box/"
+  structuredData={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="page-hero article-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/guides/">选型指南</a><span>/</span><span>工厂配电箱清单</span>
+      </nav>
+      <p class="eyebrow">强电选型指南</p>
+      <h1>小型工厂配电箱常用元器件清单（含品牌与报价资料建议）</h1>
+      <p>
+        小型工厂配电箱看起来只是“一个箱子加几个断路器”，实际涉及进线保护、
+        分路保护、漏电、浪涌、计量、控制、母线与电缆。本文给出一份可用于预算和询价的清单框架。
+      </p>
+      <p class="article-meta">更新于 2026-12-07 · 弈藤工程配套</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="article-body">
+        <div class="callout">
+          <strong>先说明边界：</strong>
+          本文用于采购梳理与品牌参考，不替代负荷计算、短路校验、正式电气设计和施工验收。
+          涉及配电系统安全时，应由具备相应资质的设计、施工和验收单位确认。
+        </div>
+
+        <h2 id="start">一、先确定配电箱的用途和边界</h2>
+        <p>
+          同样叫“工厂配电箱”，可能是总配电柜、车间分配电箱、动力箱、照明箱或设备控制箱。
+          采购前先确认它负责哪些负载、位于配电系统的哪一级、上游电源条件是什么，
+          再决定开关和保护配置。
+        </p>
+        <ul class="check-list">
+          <li>这是总配电、分配电还是终端配电箱？</li>
+          <li>进线电压、额定电流和上游保护是什么？</li>
+          <li>下接动力、照明、插座、泵、风机还是其他设备？</li>
+          <li>是否需要漏电保护、浪涌保护、计量或远程通讯？</li>
+          <li>箱体安装在室内、室外还是粉尘潮湿环境？</li>
+        </ul>
+
+        <h2 id="components">二、常用元器件清单与关键参数</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>部件</th><th>作用</th><th>选型关键参数</th><th>采购提示</th></tr>
+            </thead>
+            <tbody>
+              {components.map((component) => (
+                <tr>
+                  <td><strong>{component.part}</strong></td>
+                  <td>{component.role}</td>
+                  <td>{component.params}</td>
+                  <td>{component.brandNote}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="brands">三、品牌怎么选：先对齐参数，再比较品牌</h2>
+        <p>
+          品牌建议不应脱离电气参数。以断路器为例，同样标称 100A 的产品，
+          可能在线系列、分断能力、脱扣曲线、极数、附件和认证上完全不同。
+          正确顺序是：先确定回路与参数，再比较品牌系列、供货与总成本。
+        </p>
+        <h3>国产主流方向</h3>
+        <p>
+          良信、常熟开关等可作为小型工厂配电的国产主流选型方向。
+          其中良信是弈藤授权代理品牌，常熟开关是弈藤供货品牌。
+          客户指定品牌时，按指定品牌、型号和项目品牌库配单；
+          品牌未定时，按参数、预算与交期提供多品牌方案，各品牌均可按项目要求配单。
+        </p>
+        <h3>品牌比较建议</h3>
+        <ul class="check-list">
+          <li>对齐同一额定电流、极数、分断能力、脱扣曲线和附件</li>
+          <li>确认系列是否仍在供货、是否有项目所需认证与资料</li>
+          <li>比较现货、备货、订货周期和最小起订量</li>
+          <li>把柜体适配、附件、电缆和辅材一起计入总成本</li>
+          <li>不要只比较单个断路器最低价，忽略缺项与后续补货</li>
+        </ul>
+
+        <h2 id="quote">四、发这些资料，才能形成可执行报价</h2>
+        <ul class="check-list">
+          {quoteInputs.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="callout callout--accent">
+          <strong>最容易被漏掉的 5 项：</strong>
+          漏电保护、浪涌保护、计量与通讯、母线与端子、电缆长度和辅材。
+          询价时把这些单独列出来，比只报“一个配电箱”更容易得到可比较的报价。
+        </div>
+
+        <h2 id="mistakes">五、常见采购误区</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>只报总功率</h3>
+            <p>总功率无法直接决定每个分路开关、电缆和漏保配置，至少需要回路拆分。</p>
+          </article>
+          <article class="card">
+            <h3>只看品牌不看系列</h3>
+            <p>同一品牌有不同系列与分断能力，必须对齐具体型号和附件。</p>
+          </article>
+          <article class="card">
+            <h3>忽略上下级配合</h3>
+            <p>总开关与分路、漏保与上级保护之间需要协调，避免误跳或保护失效。</p>
+          </article>
+          <article class="card">
+            <h3>把柜体与元器件分开漏算</h3>
+            <p>柜体、母线、端子、辅材和成套加工应明确由谁供货、谁集成、谁验收。</p>
+          </article>
+        </div>
+
+        <h2 id="next">六、下一步：把清单变成报价</h2>
+        <p>
+          如果你已经有配电系统图、设备清单或历史采购单，可以直接发给弈藤核对。
+          如果只有一个厂房面积、设备数量和预算，也可以先沟通使用场景，
+          由弈藤列出待确认项，再与设计或施工人员共同定稿。
+        </p>
+      </article>
+
+      <aside class="article-aside">
+        <div class="card sticky-card">
+          <p class="eyebrow">本文目录</p>
+          <nav class="toc" aria-label="文章目录">
+            <a href="#start">用途与边界</a>
+            <a href="#components">元器件清单</a>
+            <a href="#brands">品牌怎么选</a>
+            <a href="#quote">报价资料</a>
+            <a href="#mistakes">常见误区</a>
+            <a href="#next">下一步</a>
+          </nav>
+        </div>
+        <div class="card sticky-card">
+          <h3>需要核对配电箱清单？</h3>
+          <p>发图纸、回路表或设备清单，弈藤协助梳理型号与缺项。</p>
+          <div class="actions" style="margin-top:1rem">
+            <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>电话咨询</a>
+            <a class="btn btn--outline" href="/solutions/strong-current/">强电配套页</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">配电箱选型常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details class="faq-item" open={item.q === faqItems[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -2,25 +2,95 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { SITE } from "../../../config";
 import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
+
+const lazzenFaqs = [
+  {
+    q: "上海良信电器一级代理商是哪家？",
+    a: "上海弈藤实业有限公司是上海良信电器一级代理商，持有良信低压元件产品线授权（编号 100397）和智能终端产品线授权（编号 C000310），授权有效期至 2027-03-31，授权范围为上海区域经销商。",
+  },
+  {
+    q: "良信 NDB、NDM、NDW 断路器怎么选型？",
+    a: "NDB 系列常用于终端配电与微型断路器场景；NDM 系列覆盖塑壳断路器与电动机保护等场景；NDW 系列为框架断路器，常用于低压主电路与电源设备保护。实际选型需确认额定电流、分断能力、极数、脱扣曲线、附件和安装方式。",
+  },
+  {
+    q: "良信断路器有现货吗？",
+    a: "弈藤常备或可协调良信多系列产品，包括 NDB/NDB6、NDM/NDM3E、NDW 等系列。具体型号是否有现货、备货或订货周期，需按型号、数量与交付时间确认。",
+  },
+  {
+    q: "上海弈藤能提供良信选型、报价和售后吗？",
+    a: "可以。弈藤提供良信产品选型、型号核对、报价、库存调度、配送、开票与售后协同。可提供型号、参数、数量或图纸，便于快速确认。",
+  },
+];
+
+const lazzenFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: lazzenFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const lazzenStrengths = [
+  {
+    title: "一级代理资质",
+    text: "持有良信低压元件与智能终端两条产品线授权，授权编号与有效期可核验。",
+  },
+  {
+    title: "全系列覆盖",
+    text: "覆盖框架断路器、塑壳断路器、微型断路器、双电源、隔离开关、控制电器与智能配电等。",
+  },
+  {
+    title: "常用系列常备",
+    text: "NDB/NDB6、NDM/NDM3E、NDW 等常用系列可按型号确认现货、备货或订货周期。",
+  },
+  {
+    title: "上海本地选型支持",
+    text: "按电流、分断、极数、脱扣、附件与安装方式协助核对型号，支持报价、配送与开票。",
+  },
+];
 ---
 
 <BaseLayout
-  title="良信一级代理产品"
-  description="上海弈藤实业有限公司是上海良信电器一级代理商，持有低压元件与智能终端产品线授权，可供应框架断路器、塑壳断路器、微型断路器、双电源等全系列产品。"
+  titleOverride="上海良信一级代理商_NDB/NDM/NDW断路器选型报价-弈藤实业"
+  description="上海弈藤是上海良信电器一级代理商，持有良信低压元件与智能终端产品线授权，可供应NDB/NDB6微型断路器、NDM/NDM3E塑壳断路器、NDW框架断路器及双电源等全系列产品，提供选型、报价、现货与配送服务。"
   path="/products/lazzen/"
+  structuredData={[lazzenFaqSchema]}
 >
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">良信（LAZZEN）</p>
-      <h1>上海良信电器一级代理商产品页</h1>
+      <p class="eyebrow">LAZZEN · 上海一级代理</p>
+      <h1>上海良信一级代理商：NDB/NDM/NDW 断路器选型报价</h1>
       <p>
         上海弈藤实业有限公司持有良信低压元件产品线（编号 100397）与智能终端产品线（编号
         C000310）经销商授权，负责良信品牌产品的市场开拓、产品销售与售后服务。
       </p>
+      <div class="actions page-hero-actions">
+        <a class="btn btn--primary" href={`tel:${SITE.contact.phone}`}>良信产品询价 {SITE.contact.phoneDisplay}</a>
+        <a class="btn btn--outline" href="#authorization">查看授权信息</a>
+      </div>
     </div>
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Yiteng</p>
+        <h2 class="section-title">为什么在弈藤采购良信</h2>
+      </div>
+      <div class="grid-4">
+        {lazzenStrengths.map((strength) => (
+          <article class="card">
+            <h3>{strength.title}</h3>
+            <p>{strength.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">产品类别</p>
@@ -41,12 +111,12 @@ import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
     </div>
   </section>
 
-  <section class="section section--soft">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">主推系列</p>
+        <p class="eyebrow">常用系列</p>
         <h2 class="section-title">常备现货型号</h2>
-        <p class="section-intro">以下主推系列通常有现货或较短交期，具体请电话/微信确认。</p>
+        <p class="section-intro">以下常用系列通常有现货或较短交期，具体请电话/微信确认。</p>
       </div>
       <div class="grid-3">
         <a class="card product-card" href="/products/lazzen/mcb/">
@@ -57,7 +127,7 @@ import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
             <h3>微型断路器</h3>
             <p class="product-series">NDB / NDB6</p>
             <p>含 1U、直流、物联网剩余电流等细分型号。</p>
-            <span class="card-more">查看主推型号 →</span>
+            <span class="card-more">查看常用型号 →</span>
           </div>
         </a>
         <a class="card product-card" href="/products/lazzen/mccb/">
@@ -68,7 +138,7 @@ import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
             <h3>电子式塑壳断路器</h3>
             <p class="product-series">NDM3E / NDM</p>
             <p>可增选通讯模块与物联功能。</p>
-            <span class="card-more">查看主推型号 →</span>
+            <span class="card-more">查看常用型号 →</span>
           </div>
         </a>
         <a class="card product-card" href="/products/lazzen/acb/">
@@ -79,14 +149,14 @@ import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
             <h3>框架断路器</h3>
             <p class="product-series">NDW</p>
             <p>覆盖交流与直流应用。</p>
-            <span class="card-more">查看主推型号 →</span>
+            <span class="card-more">查看常用型号 →</span>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--soft" id="authorization">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">授权信息</p>
@@ -116,6 +186,23 @@ import { lazzenCategories, LAZZEN_OFFICIAL } from "../../../data/lazzen";
         <a class="btn btn--outline" href={LAZZEN_OFFICIAL} target="_blank" rel="noopener">
           访问良信官网
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">良信一级代理与选型常见问题</h2>
+      </div>
+      <div class="faq-list">
+        {lazzenFaqs.map((item) => (
+          <details class="faq-item" open={item.q === lazzenFaqs[0].q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
